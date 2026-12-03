@@ -1,0 +1,5 @@
+# Größere Schrift für den Beamer: Grundgröße 19 statt 16 Pixel.
+# So sind auch Beschriftungen, Tabellen und Menü mindestens 16 Pixel groß; die Überschriften bleiben wie gewohnt.
+[theme]
+baseFontSize = 19
+headingFontSizes = ["44px", "36px", "28px"]

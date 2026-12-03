@@ -1,0 +1,10 @@
+änderung,spalte,vorher,nachher,warum
+nur Juni 2026,tpep_pickup_datetime,3 837 248 Zeilen,3 837 231 Zeilen,einige Fahrten aus anderen Monaten
+Flex Fare entfernt,payment_type,3 837 231 Zeilen,2 823 731 Zeilen,"Preis nicht vom Taxameter, 5 Spalten leer"
+unplausible Fahrten entfernt,"fare_amount, trip_distance, Zeiten",2 823 731 Zeilen,2 724 126 Zeilen,"Preis oder Strecke 0 oder negativ, Ankunft nicht nach Abfahrt"
+unbekannte Zonen entfernt,"PULocationID, DOLocationID",2 724 126 Zeilen,2 703 656 Zeilen,Zonen 264 und 265: Ort unbekannt oder außerhalb von New York
+Stichprobe,alle,2 703 656 Zeilen,100 000 Zeilen,reicht für Grafiken und Modell
+Abholzeit zerlegt,"stunde, wochentag",Zeitpunkt,Stunde und Wochentag,Eingabefelder auf Seite 3
+Zonen als Namen,"abholzone, zielzone u. a.","Nummer, z. B. 132","Name, z. B. JFK Airport","lesbar, mit Bezirk für Seite 2"
+nur nötige Spalten,alle,21 Spalten,9 Spalten,Grafiken und Modell brauchen nur diese
+ganze Tabelle,alle,"3 837 248 Zeilen, 7 891 568 fehlend","100 000 Zeilen, 0 fehlend",vorher: leer bei Flex Fare und in request_source

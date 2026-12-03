@@ -1,0 +1,4 @@
+# Rohdaten und die Datenbank daraus: Die Quelle nennt keine Lizenz. 1_daten.py lädt und erzeugt sie.
+daten/
+app_daten/projekt.db
+__pycache__/
