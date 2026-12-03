@@ -27,7 +27,7 @@ Zielzone.
 - **Ergebnis von `1_daten.py`:** Tabelle `fahrten` in `app_daten/projekt.db`: eine **Stichprobe von 100 000 Fahrten**
   aus den 2 703 656 bereinigten, 9 Spalten, keine fehlenden Werte. Flex-Fare-Fahrten sind entfernt: Ihr Preis kommt
   nicht vom Taxameter, und genau den Taxameterpreis schätzt unsere App. Was beim Bereinigen geändert wurde, steht in
-  `app_daten/vorher_nachher.csv` und auf Seite 1 der Webseite.
+  `app_daten/vorher_nachher.csv` und auf der Webseite im Kapitel Daten.
 
 ## Ablaufbild
 
@@ -44,10 +44,10 @@ Zielzone.
   Lerndaten) 11,63 $.
 - **Warum der Random Forest:** Meist nimmt man das Modell mit dem kleinsten MAE, hier die lineare Regression. Sie
   trifft aber den Festpreis nicht: Fahrten mit dem JFK-Tarif kosten fast alle genau 70 $, das ist die waagrechte
-  Linie bei 70 $ im Streudiagramm auf Seite 2. Für Midtown Center nach JFK Airport, Freitag 17 Uhr, sagt die lineare
-  Regression 56,11 $ vorher, der Random Forest 71,49 $. Außerdem sagt die lineare Regression für 24 der 20 000
-  Testfahrten einen negativen Preis vorher. Der Random Forest mittelt echte Preise aus den Lerndaten; so lernt er den
-  Festpreis und bleibt immer über 0.
+  Linie bei 70 $ im Streudiagramm auf der Seite Zusammenhang. Für Midtown Center nach JFK Airport, Freitag 17 Uhr,
+  sagt die lineare Regression 56,11 $ vorher, der Random Forest 71,49 $. Außerdem sagt die lineare Regression für 24
+  der 20 000 Testfahrten einen negativen Preis vorher. Der Random Forest mittelt echte Preise aus den Lerndaten; so
+  lernt er den Festpreis und bleibt immer über 0.
 - **Für die Frage:** Vor der Fahrt kann die App einen Preis anzeigen, der im Mittel 6,87 $ danebenliegt; die
   Baseline liegt 11,63 $ daneben. Eine Fahrt kostet im Mittel 19,40 $, der Fehler ist also mehr als ein Drittel
   davon. Die App zeigt deshalb nur einen ungefähren Preis, auf ganze Dollar gerundet: für Midtown Center nach JFK
@@ -55,9 +55,13 @@ Zielzone.
 
 ## Screenshots
 
-![Seite 1: Daten](bilder/seite1.png)
-![Seite 2: Erkenntnisse](bilder/seite2.png)
-![Seite 3: Vorhersage](bilder/seite3.png)
+Die Webseite hat links ein Menü mit vier Kapiteln, in der Reihenfolge des Vortrags: **Einstieg** (Zusatz für den
+Demo Day), **Daten**, **Erkenntnisse** und **Vorhersage**; die letzten drei sind die Seiten 1 bis 3 aus dem
+Leitfaden. Jede Seite passt im Vollbild (Taste F11) auf einen Bildschirm mit 1280 × 720 Pixeln, wie eine Folie.
+
+![Kapitel Daten](bilder/seite1.png)
+![Kapitel Erkenntnisse](bilder/seite2.png)
+![Kapitel Vorhersage](bilder/seite3.png)
 
 ## Start
 
@@ -77,9 +81,8 @@ schon in `app_daten/`, wie im ZIP aus Moodle, genügt `streamlit run 3_app.py`. 
 hilft `python -m streamlit run 3_app.py`.
 
 Die Versionen in `requirements.txt` sind die, mit denen `modell.joblib` gespeichert wurde; `python -m pip freeze`
-zeigt sie an. Nicht in der Abgabe verlangt: `einstieg_folien.pdf` (drei Folien für den Einstieg am Demo Day),
-`.streamlit/config.toml` (größere Schrift, damit man die Webseite am Beamer gut lesen kann) und `.gitignore` (nur
-für GitHub).
+zeigt sie an. Nicht in der Abgabe verlangt: das Kapitel Einstieg (für den Demo Day), `.streamlit/config.toml`
+(größere Schrift für den Beamer, keine Knöpfe für Entwickler) und `.gitignore` (nur für GitHub).
 
 ## KI
 

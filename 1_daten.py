@@ -74,7 +74,7 @@ zeilen_bekannt = len(fahrten)
 #     und alles rechnet schneller
 fahrten = fahrten.sample(STICHPROBE, random_state=0)
 
-# 2.6 Aus der Abholzeit die Stunde und den Wochentag (0 = Montag) machen: Das sind Eingabefelder auf Seite 3
+# 2.6 Aus der Abholzeit die Stunde und den Wochentag (0 = Montag) machen: Das sind Eingabefelder der Vorhersage
 fahrten["abholzeit"] = fahrten["tpep_pickup_datetime"]
 fahrten["stunde"] = fahrten["abholzeit"].dt.hour
 fahrten["wochentag"] = fahrten["abholzeit"].dt.day_of_week
@@ -93,7 +93,7 @@ fahrten = fahrten.merge(zielorte[["DOLocationID", "zielbezirk", "zielzone"]], on
                         validate="many_to_one")
 assert len(fahrten) == zeilen       # keine Fahrt verloren, keine doppelt
 
-# Nur die Spalten, die Grafiken und Modell brauchen. trip_distance steht nur für die Grafik auf Seite 2 darin
+# Nur die Spalten, die Grafiken und Modell brauchen. trip_distance steht nur für die Grafik zum Zusammenhang darin
 daten = fahrten[["abholzeit", "stunde", "wochentag", "abholbezirk", "abholzone", "zielbezirk", "zielzone",
                  "trip_distance", "fare_amount"]]
 
@@ -115,9 +115,10 @@ vorher_nachher = pd.DataFrame([
      "vorher": f"{zahl(zeilen_bekannt)} Zeilen", "nachher": f"{zahl(len(daten))} Zeilen",
      "warum": "reicht für Grafiken und Modell"},
     {"änderung": "Abholzeit zerlegt", "spalte": "stunde, wochentag",
-     "vorher": "Zeitpunkt", "nachher": "Stunde und Wochentag", "warum": "Eingabefelder auf Seite 3"},
+     "vorher": "Zeitpunkt", "nachher": "Stunde und Wochentag", "warum": "Eingabefelder der Vorhersage"},
     {"änderung": "Zonen als Namen", "spalte": "abholzone, zielzone u. a.",
-     "vorher": "Nummer, z. B. 132", "nachher": "Name, z. B. JFK Airport", "warum": "lesbar, mit Bezirk für Seite 2"},
+     "vorher": "Nummer, z. B. 132", "nachher": "Name, z. B. JFK Airport",
+     "warum": "lesbar, mit Bezirk für die Grafiken"},
     {"änderung": "nur nötige Spalten", "spalte": "alle",
      "vorher": f"{spalten_roh} Spalten", "nachher": f"{daten.shape[1]} Spalten",
      "warum": "Grafiken und Modell brauchen nur diese"},

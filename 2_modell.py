@@ -18,7 +18,7 @@ verbindung.close()
 
 # ---------- wie in der Vorlage für Schritt 7 (Praktikum W8) ----------
 ziel = "fare_amount"                                          # die Spalte, die vorhergesagt wird
-merkmale = ["stunde", "wochentag", "abholzone", "zielzone"]   # die Eingabefelder von Seite 3
+merkmale = ["stunde", "wochentag", "abholzone", "zielzone"]   # die Eingabefelder der Vorhersage
 # Ausgeschlossen (Karte 6): trip_distance und tpep_dropoff_datetime – vor der Fahrt kennt man sie noch nicht
 
 daten = daten.dropna(subset=merkmale + [ziel])           # Zeilen mit fehlenden Werten fallen weg
@@ -50,7 +50,7 @@ testwerte = pd.DataFrame(ergebnisse)                     # die Tabelle der Testw
 # Vor der Wahl: Passen die Vorhersagen zu echten Preisen?
 # - Sagt ein Modell unmögliche, negative Preise vorher?
 # - Fahrten mit dem JFK-Tarif kosten fast alle genau 70 $ (Ausgabe von 1_daten.py). Was sagen die Modelle für
-#   Midtown Center nach JFK Airport vorher, Freitag 17 Uhr? Die Eingabe bekommt ihre 0/1-Spalten wie auf Seite 3
+#   Midtown Center nach JFK Airport vorher, Freitag 17 Uhr? Die Eingabe bekommt ihre 0/1-Spalten wie in der App
 beispiel = pd.DataFrame([{"stunde": 17, "wochentag": 4, "abholzone": "Midtown Center", "zielzone": "JFK Airport"}])
 X_beispiel = pd.get_dummies(pd.concat([daten[merkmale], beispiel])).tail(1)
 print()

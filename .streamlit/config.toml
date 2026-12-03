@@ -3,3 +3,7 @@
 [theme]
 baseFontSize = 19
 headingFontSizes = ["44px", "36px", "28px"]
+
+# Beim Vortrag keine Knöpfe für Entwickler oben rechts, zum Beispiel „Deploy“
+[client]
+toolbarMode = "minimal"
