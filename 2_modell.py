@@ -25,9 +25,8 @@ daten = daten.dropna(subset=merkmale + [ziel])           # Zeilen mit fehlenden 
 daten = daten.sort_values("abholzeit")                   # zeitlich: nach der Zeit sortieren
 X = pd.get_dummies(daten[merkmale])                      # Textspalten (hier die Zonen) werden zu 0/1-Spalten
 y = daten[ziel]
-# Zeitlich trennen (Karte 6): nicht mischen (shuffle=False), die letzten 20 % der Fahrten sind die Testdaten,
-# knapp die letzte Woche. So wird das Modell an Fahrten geprüft, die nach allen Lernfahrten kommen, wie in der App.
-# Steht auf der Karte nicht „zeitlich trennen“, wird zufällig getrennt: shuffle=False weglassen, wie in der Vorlage
+# Zeitlich trennen (Karte 6): nicht mischen (shuffle=False), die letzten 20 % der Fahrten sind die Testdaten. So wird
+# das Modell an späteren Fahrten geprüft, wie in der App. Zufällig trennen: shuffle=False weglassen
 X_lernen, X_testen, y_lernen, y_testen = train_test_split(X, y, test_size=0.2, random_state=0, shuffle=False)
 erste_testfahrt = daten["abholzeit"].iloc[len(X_lernen)]
 print(f"{len(X_lernen)} Fahrten zum Lernen, {len(X_testen)} zum Testen, zeitlich geteilt: Test ab {erste_testfahrt}")

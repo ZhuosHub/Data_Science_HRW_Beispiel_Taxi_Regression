@@ -21,7 +21,7 @@ def zahl(x):
 
 # ====================================================================== 0 Holen (Zusatz, nur in diesem Beispiel)
 # Die Rohdaten liegen nicht bei, weil die Quelle keine Lizenz nennt. Beim ersten Start lädt dieser Teil sie
-# in den Ordner daten/ (65 MB, dauert je nach Verbindung einige Minuten). Danach liest das Programm sie dort.
+# nach daten/ (65 MB)
 os.makedirs("daten", exist_ok=True)
 for name, url in DATEIEN.items():
     if not os.path.exists("daten/" + name):
@@ -32,8 +32,7 @@ for name, url in DATEIEN.items():
 fahrten = pd.read_parquet("daten/yellow_tripdata_2026-06.parquet")    # eine Zeile = eine Fahrt (Paket pyarrow)
 zonen = pd.read_csv("daten/taxi_zone_lookup.csv")                       # zweite Quelle: eine Zeile = eine Taxizone
 
-# Zustand vorher, für die Vorher-nachher-Tabelle (nur die Zahlen merken, keine Kopie der Tabelle: Die bräuchte
-# viel Speicher)
+# Zustand vorher für die Vorher-nachher-Tabelle: nur die Zahlen, eine Kopie bräuchte zu viel Speicher
 zeilen_roh = len(fahrten)
 spalten_roh = fahrten.shape[1]
 fehlend_roh = fahrten.isna().sum().sum()
@@ -56,8 +55,8 @@ print()
 fahrten = fahrten[fahrten["tpep_pickup_datetime"].between("2026-06-01", "2026-06-30 23:59:59")]
 zeilen_juni = len(fahrten)
 
-# 2.2 Flex Fare (payment_type 0) entfernen: Bei Flex Fare legt eine App den Preis vor der Fahrt fest, das Taxameter
-#     läuft nicht (TLC). Unsere App schätzt aber den Preis laut Taxameter. Außerdem sind dort fünf Spalten leer
+# 2.2 Flex Fare (payment_type 0) entfernen: Dort legt eine App den Preis vorher fest, das Taxameter läuft nicht.
+#     Wir schätzen aber den Preis laut Taxameter. Außerdem sind dort fünf Spalten leer
 fahrten = fahrten[fahrten["payment_type"] != 0]
 zeilen_ohne_flex = len(fahrten)
 
@@ -70,8 +69,7 @@ zeilen_plausibel = len(fahrten)
 fahrten = fahrten[~fahrten["PULocationID"].isin([264, 265]) & ~fahrten["DOLocationID"].isin([264, 265])]
 zeilen_bekannt = len(fahrten)
 
-# 2.5 Stichprobe, wegen der großen Datei (Karte 6): 100 000 Fahrten reichen für Grafiken und Modell,
-#     und alles rechnet schneller
+# 2.5 Stichprobe (Karte 6): 100 000 Fahrten reichen für Grafiken und Modell und rechnen viel schneller
 fahrten = fahrten.sample(STICHPROBE, random_state=0)
 
 # 2.6 Aus der Abholzeit die Stunde und den Wochentag (0 = Montag) machen: Das sind Eingabefelder der Vorhersage
@@ -85,8 +83,7 @@ zonen["Borough"] = zonen["Borough"].replace("EWR", "Flughafen Newark")   # der �
 abholorte = zonen.rename(columns={"LocationID": "PULocationID", "Borough": "abholbezirk", "Zone": "abholzone"})
 zielorte = zonen.rename(columns={"LocationID": "DOLocationID", "Borough": "zielbezirk", "Zone": "zielzone"})
 zeilen = len(fahrten)
-# validate="many_to_one": Rechts steht jede Zone nur einmal, sonst bricht das Programm ab. Hätte die zweite Quelle
-# mehrere Zeilen je Schlüssel, müsste man sie vorher je Schlüssel zusammenfassen (groupby)
+# validate="many_to_one": Rechts darf jede Zone nur einmal stehen, sonst bricht das Programm ab
 fahrten = fahrten.merge(abholorte[["PULocationID", "abholbezirk", "abholzone"]], on="PULocationID", how="left",
                         validate="many_to_one")
 fahrten = fahrten.merge(zielorte[["DOLocationID", "zielbezirk", "zielzone"]], on="DOLocationID", how="left",
