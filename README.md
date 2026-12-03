@@ -1,6 +1,7 @@
 # Taxi: Welchen Fahrpreis zeigen wir vor der Fahrt an?
 
-Beispielprojekt zum Kurs Data Science (Karte 6, Regression): So sieht ein fertiger Projektordner mit Webseite aus.
+Beispielprojekt zum Kurs Data Science (Karte 6, Regression): So sieht ein fertiger Projektordner aus. Die Webseite
+zeigt mit Absicht nur das, was der Leitfaden für ihre drei Seiten verlangt.
 
 ## Frage
 
@@ -50,14 +51,14 @@ Zielzone.
   lernt er den Festpreis und bleibt immer über 0.
 - **Für die Frage:** Vor der Fahrt kann die App einen Preis anzeigen, der im Mittel 6,87 $ danebenliegt; die
   Baseline liegt 11,63 $ daneben. Eine Fahrt kostet im Mittel 19,40 $, der Fehler ist also mehr als ein Drittel
-  davon. Die App zeigt deshalb nur einen ungefähren Preis, auf ganze Dollar gerundet: für Midtown Center nach JFK
-  Airport „etwa 71 $“.
+  davon. Die App sollte deshalb nur einen ungefähren Preis zeigen, auf ganze Dollar gerundet: für Midtown Center
+  nach JFK Airport „etwa 71 $“.
 
 ## Screenshots
 
-Die Webseite hat links ein Menü mit vier Kapiteln, in der Reihenfolge des Vortrags: **Einstieg** (Zusatz für den
-Demo Day), **Daten**, **Erkenntnisse** und **Vorhersage**; die letzten drei sind die Seiten 1 bis 3 aus dem
-Leitfaden. Jede Seite passt im Vollbild (Taste F11) auf einen Bildschirm mit 1280 × 720 Pixeln, wie eine Folie.
+Die Webseite hat links ein Menü mit drei Kapiteln, den Seiten 1 bis 3 aus dem Leitfaden: **Daten**,
+**Erkenntnisse** und **Vorhersage**. Damit nichts gescrollt werden muss, verteilen sich Daten und Erkenntnisse auf
+mehrere Bildschirme; jeder passt im Vollbild (Taste F11) auf 1280 × 720 Pixel.
 
 ![Kapitel Daten](bilder/seite1.png)
 ![Kapitel Erkenntnisse](bilder/seite2.png)
@@ -81,8 +82,8 @@ schon in `app_daten/`, wie im ZIP aus Moodle, genügt `streamlit run 3_app.py`. 
 hilft `python -m streamlit run 3_app.py`.
 
 Die Versionen in `requirements.txt` sind die, mit denen `modell.joblib` gespeichert wurde; `python -m pip freeze`
-zeigt sie an. Nicht in der Abgabe verlangt: das Kapitel Einstieg (für den Demo Day), `.streamlit/config.toml`
-(größere Schrift für den Beamer, keine Knöpfe für Entwickler) und `.gitignore` (nur für GitHub).
+zeigt sie an. Nicht in der Abgabe verlangt: `.streamlit/config.toml` (größere Schrift für den Beamer, keine
+Knöpfe für Entwickler) und `.gitignore` (nur für GitHub).
 
 ## KI
 
