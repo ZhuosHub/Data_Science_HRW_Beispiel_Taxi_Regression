@@ -62,7 +62,7 @@ Zielzone.
 ## Start
 
 Alle Befehle im Ordner dieses Projekts ausführen, denn die Pfade im Code sind relativ. Getestet mit Python 3.12
-unter Windows; alle Pakete gibt es auch für Python 3.14.
+und 3.14 unter Windows.
 
 ```
 python -m pip install -r requirements.txt
