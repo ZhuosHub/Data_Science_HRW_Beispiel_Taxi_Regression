@@ -12,8 +12,8 @@ und Zielzone.
 ## Daten
 
 - **Quelle:** NYC Taxi & Limousine Commission (TLC), `nyc.gov/site/tlc/about/tlc-trip-record-data.page`. Die Seite
-  nennt keine Lizenz, deshalb liegen die Rohdaten nicht bei und auf GitHub fehlt auch `app_daten/projekt.db`.
-  **`1_daten.py` lädt die Rohdaten beim ersten Start** in den Ordner `daten/` (65 MB).
+  nennt keine Lizenz, deshalb liegen die Rohdaten nicht bei. **`1_daten.py` lädt sie beim ersten Start** in den
+  Ordner `daten/` (65 MB).
 - **Rohdaten:** `yellow_tripdata_2026-06.parquet`. Eine Zeile ist eine Fahrt eines gelben Taxis; 3 837 248 Zeilen,
   21 Spalten (2 Zeitpunkte, 17 mit Zahlen, 2 mit Text). Fehlende Werte: `request_source` und fünf Spalten bei den
   1 013 500 Fahrten mit Flex Fare (`payment_type` 0). Dort legt eine App den Preis vorher fest, das Taxameter läuft
@@ -59,8 +59,8 @@ python 2_modell.py
 streamlit run 3_app.py
 ```
 
-Aus dem Moodle-ZIP genügen die erste und die letzte Zeile, die Ergebnisse liegen schon in `app_daten/`. Von GitHub
-fehlt `projekt.db`, dann vorher `python 1_daten.py` ausführen. Findet der Rechner `streamlit` nicht:
+Liegt `app_daten/projekt.db` schon bei, genügen die erste und die letzte Zeile. Fehlt sie, vorher `python 1_daten.py`
+ausführen. Findet der Rechner `streamlit` nicht:
 `python -m streamlit run 3_app.py`. Getestet mit Python 3.12 und 3.14 unter Windows. Die Versionen in
 `requirements.txt` sind die, mit denen `modell.joblib` gespeichert wurde. Nicht verlangt sind `.streamlit/config.toml`
 (größere Schrift) und `.gitignore`.
