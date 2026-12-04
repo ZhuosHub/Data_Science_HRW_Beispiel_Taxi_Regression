@@ -1,7 +1,7 @@
 # Taxi: Welchen Fahrpreis zeigen wir vor der Fahrt an?
 
 Beispielprojekt zum Kurs Data Science (Karte 6, Regression). Die Webseite zeigt mit Absicht nur, was der Leitfaden
-verlangt.
+verlangt, dazu zwei Seiten für den Demo Day: Einstieg und Modellwahl.
 
 ## Frage
 
@@ -41,7 +41,8 @@ und Zielzone.
 
 ## Screenshots
 
-Links im Menü stehen die drei Seiten aus dem Leitfaden; Seite 1 und 2 verteilen sich auf mehrere Bildschirme.
+Links im Menü stehen der Einstieg, die drei Seiten aus dem Leitfaden und vor dem Fahrpreis die Modellwahl. Seite 1
+und 2 verteilen sich auf mehrere Bildschirme.
 
 ![Seite 1, Daten](bilder/seite1.png)
 ![Seite 2, Erkenntnisse](bilder/seite2.png)

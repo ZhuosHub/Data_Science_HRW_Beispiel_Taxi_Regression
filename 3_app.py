@@ -1,6 +1,7 @@
-# 3_app.py · Taxi: die Webseite mit den drei Seiten aus dem Leitfaden, in der einfachsten Form
-# Links ein Menü mit drei Kapiteln: Daten (Seite 1), Erkenntnisse (Seite 2), Vorhersage (Seite 3). Damit nichts
-# gescrollt werden muss, verteilen sich Seite 1 und Seite 2 auf mehrere Bildschirme.
+# 3_app.py · Taxi: die Webseite mit den drei Seiten aus dem Leitfaden, in der einfachsten Form, dazu zwei Seiten für
+# den Demo Day: Einstieg und Modellwahl
+# Links ein Menü: Einstieg, dann Daten (Seite 1), Erkenntnisse (Seite 2), Vorhersage (Seite 3, davor die Modellwahl).
+# Damit nichts gescrollt werden muss, verteilen sich Seite 1 und Seite 2 auf mehrere Bildschirme.
 # Start im Projektordner:  streamlit run 3_app.py
 
 import sqlite3
@@ -31,6 +32,20 @@ def lade_daten():
 def zahl(x, stellen=0):
     """Zahl im deutschen Format: 100000 → '100 000', 15.73 → '15,73'"""
     return f"{x:,.{stellen}f}".replace(",", " ").replace(".", ",")
+
+
+# ====================================================================== Einstieg (Demo Day)
+# Frage und Daten kurz vorstellen. Der Leitfaden erlaubt dafür Folien oder diese zusätzliche Seite
+def seite_einstieg():
+    daten = lade_daten()
+    st.title(FRAGE)
+    st.markdown("**Wer entscheidet was?** Der Betreiber einer Taxi-App in New York legt fest, welchen Fahrpreis die "
+                "App vor der Fahrt anzeigt.")
+    st.markdown("**Was sagen wir vorher?** Den Fahrpreis laut Taxameter, aus dem, was vor der Fahrt bekannt ist: "
+                "Wochentag und Stunde der Abholung, Abholzone und Zielzone.")
+    st.markdown("**Unsere Daten:** 3 837 248 Fahrten der gelben Taxis in New York im Juni 2026. Eine Zeile ist eine "
+                f"Fahrt. Wir nehmen eine Stichprobe von {zahl(len(daten))} bereinigten Fahrten, im Mittel kostet eine "
+                f"Fahrt {zahl(daten['fare_amount'].mean(), 2)} $.")
 
 
 # ====================================================================== Seite 1 · Daten
@@ -106,7 +121,23 @@ def seite_zusammenhang():
 
 
 # ====================================================================== Seite 3 · Vorhersage
-# Eingabefelder, die Vorhersage von modell.joblib und die Testwerte
+# Davor die Modellwahl für den Demo Day. Seite 3 selbst: Eingabefelder, Vorhersage von modell.joblib, Testwerte
+def seite_modellwahl():
+    st.title("Warum der Random Forest?")
+    # Die Werte stehen in der Ausgabe von 2_modell.py
+    st.markdown("**Zeitliche Kreuzvalidierung auf den Lernfahrten, MAE:**\n\n"
+                "- lineare Regression: 6,64 $\n"
+                "- Random Forest: 6,83 $")
+    st.markdown("**Nachgeprüft an Midtown Center nach JFK Airport, Freitag 17 Uhr:** Fahrten mit dem JFK-Tarif "
+                "kosten fast alle genau 70 $.\n\n"
+                "- lineare Regression: 56,11 $\n"
+                "- Random Forest: 71,49 $")
+    st.markdown("**Negative Preise:** Die lineare Regression sagt sie für 40 der 80 000 Lernfahrten, der Random "
+                "Forest für keine.")
+    st.markdown("**Wir nehmen den Random Forest,** obwohl die lineare Regression im Mittel etwas genauer ist, "
+                "**weil** er den JFK-Festpreis trifft und keine negativen Preise sagt.")
+
+
 def seite_fahrpreis():
     daten = lade_daten()
     modell = joblib.load("app_daten/modell.joblib")
@@ -131,12 +162,14 @@ def seite_fahrpreis():
     st.table(pd.read_csv("app_daten/testwerte.csv"), hide_index=True)
 
 
-# ====================================================================== Menü links: drei Kapitel
-seite = st.navigation({"Daten": [st.Page(seite_ablauf, title="Frage und Ablauf", default=True),
+# ====================================================================== Menü links: Einstieg und drei Kapitel
+seite = st.navigation({"": [st.Page(seite_einstieg, title="Einstieg", default=True)],      # "": ohne Kapitelname
+                       "Daten": [st.Page(seite_ablauf, title="Frage und Ablauf", url_path="ablauf"),
                                  st.Page(seite_bereinigen, title="Bereinigen", url_path="bereinigen"),
                                  st.Page(seite_verknuepfen, title="Verknüpfen", url_path="verknuepfen")],
                        "Erkenntnisse": [st.Page(seite_vergleich, title="Vergleich", url_path="vergleich"),
                                         st.Page(seite_verteilung, title="Verteilung", url_path="verteilung"),
                                         st.Page(seite_zusammenhang, title="Zusammenhang", url_path="zusammenhang")],
-                       "Vorhersage": [st.Page(seite_fahrpreis, title="Fahrpreis", url_path="fahrpreis")]})
+                       "Vorhersage": [st.Page(seite_modellwahl, title="Modellwahl", url_path="modellwahl"),
+                                      st.Page(seite_fahrpreis, title="Fahrpreis", url_path="fahrpreis")]})
 seite.run()
