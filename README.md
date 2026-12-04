@@ -29,12 +29,12 @@ und Zielzone.
 
 ## Ergebnis
 
+- **Wir nehmen den Random Forest,** obwohl die lineare Regression in der zeitlichen Kreuzvalidierung auf den
+  Lernfahrten den kleineren MAE hat (6,64 $ gegenüber 6,83 $), **weil** er den JFK-Festpreis trifft. Fahrten mit dem
+  JFK-Tarif kosten fast alle genau 70 $. Für Midtown Center nach JFK Airport, Freitag 17 Uhr, sagt der Random Forest
+  71,49 $ vorher, die lineare Regression 56,11 $. Für 40 der 80 000 Lernfahrten sagt sie sogar negative Preise.
 - **Testwerte (MAE):** lineare Regression 6,58 $, Random Forest 6,87 $, Baseline (immer der Mittelwert) 11,63 $.
   Getestet mit den letzten 20 % der Fahrten, denn die App schätzt künftige Fahrten.
-- **Wir nehmen den Random Forest,** obwohl die lineare Regression den kleineren MAE hat, **weil** er den
-  JFK-Festpreis trifft. Fahrten mit dem JFK-Tarif kosten fast alle genau 70 $. Für Midtown Center nach JFK Airport,
-  Freitag 17 Uhr, sagt der Random Forest 71,49 $ vorher, die lineare Regression 56,11 $. Für 24 der 20 000
-  Testfahrten sagt sie sogar negative Preise.
 - **Für die Frage:** Die App kann vor der Fahrt einen Preis zeigen, der im Mittel 6,87 $ danebenliegt, die Baseline
   11,63 $. Das ist mehr als ein Drittel des mittleren Preises von 19,40 $, deshalb sollte die App nur einen
   ungefähren Preis zeigen, auf ganze Dollar gerundet.
