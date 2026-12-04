@@ -3,6 +3,7 @@
 # Links ein Menü: Einstieg, dann Daten (Seite 1), Erkenntnisse (Seite 2), Vorhersage (Seite 3, davor die Modellwahl).
 # Damit nichts gescrollt werden muss, verteilen sich Seite 1 und Seite 2 auf mehrere Bildschirme.
 # Start im Projektordner:  streamlit run 3_app.py
+# Für Ihr Projekt: Ändern Sie jede Stelle mit ANPASSEN, der Rest darf bleiben
 
 import sqlite3
 
@@ -11,15 +12,16 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-FRAGE = "Welchen Fahrpreis zeigen wir vor der Fahrt an?"       # die Frage des Projekts, wie in der README
-TABELLE = "fahrten"                                            # der Name der Tabelle in projekt.db
-MERKMALE = ["stunde", "wochentag", "abholzone", "zielzone"]    # wie in 2_modell.py
+FRAGE = "Welchen Fahrpreis zeigen wir vor der Fahrt an?"       # ANPASSEN: Ihre Frage, wie in der README
+TABELLE = "fahrten"                                            # ANPASSEN: Name der Tabelle in projekt.db
+MERKMALE = ["stunde", "wochentag", "abholzone", "zielzone"]    # ANPASSEN: wie merkmale in 2_modell.py
+# ANPASSEN: nur für das Eingabefeld Wochentag. Hier 0 = Montag; zählen Ihre Daten anders, umstellen
 WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]   # 0 = Montag
-MINDESTENS = 20         # Bezirke mit weniger Fahrten zeigt die Grafik nicht: Bei so wenigen entscheidet der Zufall
-BEREINIGT = 6           # die ersten sechs Zeilen der Vorher-nachher-Tabelle gehören zum Bereinigen
+MINDESTENS = 20         # ANPASSEN: kleinere Gruppen zeigt die Grafik nicht, bei so wenigen entscheidet der Zufall
+BEREINIGT = 6           # ANPASSEN: so viele Zeilen der Vorher-nachher-Tabelle gehören zum Bereinigen
 HOEHE = 330             # Höhe der Grafiken: Filter und Grafik passen zusammen auf einen Bildschirm
 
-st.set_page_config(page_title="Taxi · Fahrpreis", layout="wide")
+st.set_page_config(page_title="Taxi · Fahrpreis", layout="wide")   # ANPASSEN: Titel im Browser-Tab
 
 
 def lade_daten():
@@ -35,7 +37,7 @@ def zahl(x, stellen=0):
 
 
 # ====================================================================== Einstieg (Demo Day)
-# Frage und Daten kurz vorstellen. Der Leitfaden erlaubt dafür Folien oder diese zusätzliche Seite
+# ANPASSEN: Ihre Frage und Ihre Daten. Der Leitfaden erlaubt dafür Folien oder diese zusätzliche Seite
 def seite_einstieg():
     daten = lade_daten()
     st.title(FRAGE)
@@ -68,6 +70,7 @@ def seite_verknuepfen():
 # ====================================================================== Seite 2 · Erkenntnisse
 # Drei Grafiken, je ein Bildschirm, alle mit demselben Filter. Der Titel jeder Grafik ist ein Satz mit dem Ergebnis,
 # ausgerechnet aus den gefilterten Daten
+# ANPASSEN: Spalte und Name des Filters, wie viele Werte zur Auswahl stehen, „Fahrten“
 def gefilterte_daten():
     """Filter: der Bezirk, in dem die Fahrt beginnt, die drei häufigsten. Eine andere Spalte als im Vergleich
     (Zielbezirk), sonst bliebe dort nur ein Balken."""
@@ -79,6 +82,7 @@ def gefilterte_daten():
     return daten
 
 
+# ANPASSEN: Spalten, Titelsatz und Achsen für Ihren Vergleich
 def seite_vergleich():
     st.title("Vergleich")
     daten = gefilterte_daten()
@@ -92,6 +96,7 @@ def seite_vergleich():
     st.plotly_chart(fig)
 
 
+# ANPASSEN: Spalte, Grenze für clip, Klassen (nbins), Titelsatz und Achsen für Ihre Verteilung
 def seite_verteilung():
     st.title("Verteilung")
     daten = gefilterte_daten()
@@ -104,6 +109,7 @@ def seite_verteilung():
     st.plotly_chart(fig)
 
 
+# ANPASSEN: Spalten, Titelsatz und Achsen für Ihren Zusammenhang
 def seite_zusammenhang():
     st.title("Zusammenhang")
     daten = gefilterte_daten()
@@ -122,6 +128,7 @@ def seite_zusammenhang():
 
 # ====================================================================== Seite 3 · Vorhersage
 # Davor die Modellwahl für den Demo Day. Seite 3 selbst: Eingabefelder, Vorhersage von modell.joblib, Testwerte
+# ANPASSEN: Ihre Abwägung, Ihre Werte aus der Ausgabe von 2_modell.py, Ihre Begründung
 def seite_modellwahl():
     st.title("Warum der Random Forest?")
     # Die Werte stehen in der Ausgabe von 2_modell.py
@@ -138,6 +145,7 @@ def seite_modellwahl():
                 "**weil** er den JFK-Festpreis trifft und keine negativen Preise sagt.")
 
 
+# ANPASSEN: Titel, je Merkmal ein Eingabefeld, die Zeile eingabe, der Satz zur Vorhersage
 def seite_fahrpreis():
     daten = lade_daten()
     modell = joblib.load("app_daten/modell.joblib")

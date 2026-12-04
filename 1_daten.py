@@ -1,6 +1,7 @@
 # 1_daten.py · Taxi: Rohdaten holen und lesen, bereinigen, Stichprobe ziehen, verknüpfen,
 # in app_daten/projekt.db speichern
 # Start im Projektordner:  python 1_daten.py
+# Für Ihr Projekt: Ändern Sie jede Stelle mit ANPASSEN, der Rest darf bleiben
 
 import os
 import sqlite3
@@ -8,6 +9,7 @@ import urllib.request
 
 import pandas as pd
 
+# ANPASSEN: QUELLE und DATEIEN braucht nur Teil 0, STICHPROBE nur 2.5
 QUELLE = "https://d37ci6vzurychx.cloudfront.net/"          # Downloads der NYC Taxi & Limousine Commission (TLC)
 DATEIEN = {"yellow_tripdata_2026-06.parquet": QUELLE + "trip-data/yellow_tripdata_2026-06.parquet",
            "taxi_zone_lookup.csv": QUELLE + "misc/taxi_zone_lookup.csv"}
@@ -20,6 +22,7 @@ def zahl(x):
 
 
 # ====================================================================== 0 Holen (Zusatz, nur in diesem Beispiel)
+# ANPASSEN: löschen, wenn Ihre Rohdaten schon in daten/ liegen
 # Die Rohdaten liegen nicht bei, weil die Quelle keine Lizenz nennt. Beim ersten Start lädt dieser Teil sie
 # nach daten/ (65 MB)
 os.makedirs("daten", exist_ok=True)
@@ -29,6 +32,7 @@ for name, url in DATEIEN.items():
         urllib.request.urlretrieve(url, "daten/" + name)
 
 # ====================================================================== 1 Lesen und verstehen
+# ANPASSEN: Ihre Rohdaten und Ihre zweite Quelle
 fahrten = pd.read_parquet("daten/yellow_tripdata_2026-06.parquet")    # eine Zeile = eine Fahrt (Paket pyarrow)
 zonen = pd.read_csv("daten/taxi_zone_lookup.csv")                       # zweite Quelle: eine Zeile = eine Taxizone
 
@@ -37,7 +41,7 @@ zeilen_roh = len(fahrten)
 spalten_roh = fahrten.shape[1]
 fehlend_roh = fahrten.isna().sum().sum()
 
-# Verstehen: Was ist eine Zeile, wie viele gibt es, welche Datentypen, wo fehlen Werte?
+# ANPASSEN: Verstehen. Was ist eine Zeile, wie viele gibt es, welche Datentypen, wo fehlen Werte?
 print(f"{zahl(zeilen_roh)} Fahrten, {spalten_roh} Spalten")
 print(fahrten.dtypes.value_counts().to_string())                 # Zeitpunkte, Zahlen, Text
 leer_je_spalte = fahrten.isna().sum()
@@ -51,6 +55,7 @@ print(zonen.tail(3).to_string(index=False))                      # 264 und 265 s
 print()
 
 # ====================================================================== 2 Bereinigen
+# ANPASSEN: mindestens drei Änderungen von Ihrer Karte, je Änderung ein Schritt wie hier
 # 2.1 Nur Fahrten, die im Juni 2026 beginnen: Ein paar Zeilen stammen aus anderen Monaten, die älteste aus 2008
 fahrten = fahrten[fahrten["tpep_pickup_datetime"].between("2026-06-01", "2026-06-30 23:59:59")]
 zeilen_juni = len(fahrten)
@@ -78,6 +83,7 @@ fahrten["stunde"] = fahrten["abholzeit"].dt.hour
 fahrten["wochentag"] = fahrten["abholzeit"].dt.day_of_week
 
 # ====================================================================== 3 Verknüpfen
+# ANPASSEN: Ihre zweite Quelle verknüpfen, danach mit assert die Zeilenzahl prüfen
 # Jede Fahrt bekommt den Namen und den Bezirk ihrer Abhol- und ihrer Zielzone: zweimal verknüpfen, vorher umbenennen
 zonen["Borough"] = zonen["Borough"].replace("EWR", "Flughafen Newark")   # der „Bezirk“ EWR ist der Flughafen Newark
 abholorte = zonen.rename(columns={"LocationID": "PULocationID", "Borough": "abholbezirk", "Zone": "abholzone"})
@@ -90,11 +96,13 @@ fahrten = fahrten.merge(zielorte[["DOLocationID", "zielbezirk", "zielzone"]], on
                         validate="many_to_one")
 assert len(fahrten) == zeilen       # keine Fahrt verloren, keine doppelt
 
-# Nur die Spalten, die Grafiken und Modell brauchen. trip_distance steht nur für die Grafik zum Zusammenhang darin
+# ANPASSEN: nur die Spalten, die Grafiken und Modell brauchen.
+# trip_distance steht nur für die Grafik zum Zusammenhang darin
 daten = fahrten[["abholzeit", "stunde", "wochentag", "abholbezirk", "abholzone", "zielbezirk", "zielzone",
                  "trip_distance", "fare_amount"]]
 
 # ====================================================================== 4 Vorher-nachher-Tabelle
+# ANPASSEN: je Änderung eine Zeile, zum Schluss die ganze Tabelle vorher und nachher
 vorher_nachher = pd.DataFrame([
     {"änderung": "nur Juni 2026", "spalte": "tpep_pickup_datetime",
      "vorher": f"{zahl(zeilen_roh)} Zeilen", "nachher": f"{zahl(zeilen_juni)} Zeilen",
@@ -130,6 +138,7 @@ os.makedirs("app_daten", exist_ok=True)
 vorher_nachher.to_csv("app_daten/vorher_nachher.csv", index=False)
 
 verbindung = sqlite3.connect("app_daten/projekt.db")
+# ANPASSEN: Name der Tabelle, derselbe in 2_modell.py und 3_app.py
 daten.to_sql("fahrten", verbindung, if_exists="replace", index=False)
 verbindung.close()
 
